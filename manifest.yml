@@ -1,0 +1,11 @@
+applications:
+- name: pdf-generator
+  memory: 512M
+  disk_quota: 1G
+  instances: 1
+  docker:
+    image: mwael003/pdf-generator:latest
+  env:
+    NODE_ENV: production
+  services:
+    - xsuaa-docx2pdf-copy
