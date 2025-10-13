@@ -37,12 +37,12 @@ app.post('/generate', async (req, res) => {
             });
         });
 
-        // Step 3: Return PDF as base64
+        // Step 3: Return PDF as normal string
         const pdfBuffer = fs.readFileSync(tempPdfPath);
         res.setHeader('Content-Disposition', `attachment; filename=${payload.CompanyCode}.pdf`);
         res.setHeader('Content-Type', 'application/pdf');
         res.status(200).send({
-            base64Pdf: pdfBuffer.toString('base64')
+            pdfContent: pdfBuffer.toString()
         });
 
         // Clean up temp files
